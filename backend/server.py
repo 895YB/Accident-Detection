@@ -77,7 +77,7 @@ class SystemState:
         self.frame         = None
         self.status        = "Safe"
         self.mode          = "LIVE"
-        self.camera_id     = "CAM_002"   # Default camera
+        self.camera_id     = "CAM_001"   # Default camera
         self.camera_data   = {}
         self.cooldown_until = 0
         self.lock          = threading.Lock()
@@ -552,20 +552,31 @@ def switch_camera(camera_id: str):
 @app.get("/video_feed")
 def video_feed():
     def generate():
+        # Create a static "Loading..." frame
+        loading_frame = np.zeros((480, 640, 3), dtype=np.uint8)
+        cv2.putText(loading_frame, "CONNECTING TO CAMERA...", (100, 240), 
+                    cv2.FONT_HERSHEY_SIMPLEX, 1, (0, 255, 255), 2)
+        cv2.putText(loading_frame, "Initializing AI models. Please wait.", (100, 280), 
+                    cv2.FONT_HERSHEY_SIMPLEX, 0.6, (255, 255, 255), 1)
+        _, loading_buffer = cv2.imencode(".jpg", loading_frame)
+        loading_bytes = loading_buffer.tobytes()
+
         while not state.stop_event.is_set():
             frame_bytes = None
             with state.lock:
-                # Only stream if authorized and frame exists
-                if state.is_authorized and state.frame is not None:
-                    ret, buffer = cv2.imencode(".jpg", state.frame)
-                    if ret:
-                        frame_bytes = buffer.tobytes()
+                if state.is_authorized:
+                    if state.frame is not None:
+                        ret, buffer = cv2.imencode(".jpg", state.frame)
+                        if ret:
+                            frame_bytes = buffer.tobytes()
+                    else:
+                        # Fallback to loading frame if AI hasn't produced a frame yet
+                        frame_bytes = loading_bytes
             
             if frame_bytes:
                 yield (b"--frame\r\n"
                        b"Content-Type: image/jpeg\r\n\r\n" + frame_bytes + b"\r\n")
             
-            # Use small sleep to allow stop_event check
             time.sleep(1 / 20)
         
         print("[PROCESS] Video stream generator stopped.")
