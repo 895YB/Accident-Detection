@@ -78,7 +78,7 @@ export default function Navbar({ isAuthenticated, handleLogout }) {
             <div className="hidden md:flex flex-col items-end">
               <span className="text-[10px] font-bold text-slate-400 uppercase tracking-widest">Security Officer</span>
               <span className="text-sm font-bold text-slate-800 flex items-center gap-1">
-                <User className="w-3 h-3 text-blue-500" /> Varshith M.
+                <User className="w-3 h-3 text-blue-500" /> K.karthik reddy
               </span>
             </div>
             

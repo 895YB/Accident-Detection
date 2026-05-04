@@ -1,0 +1,24 @@
+# Environments
+venv/
+env/
+.env
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Model Weights
+*.pt
+*.onnx
+
+# Videos and Media
+*.mp4
+*.avi
+*.mkv
+
+# Directories that seem like generated output
+runs/
+detected_accidents/
+Traffic videos/

@@ -4,7 +4,7 @@
     "name": "Main Road - Feed A",
     "coords": "40.7128, -74.0060",
     "maps_link": "https://www.google.com/maps/search/?api=1&query=40.7128,-74.0060",
-    "video_path": "C:\\Users\\VARSHITH\\Downloads\\Accident Detection\\Traffic videos\\videos.mp4",
+    "video_path": "C:\\Users\\karth\\Downloads\\Accident\\Accident-Detection\\Traffic videos\\videos.mp4",
     "type": "simulation"
   },
   "CAM_002": {
@@ -20,7 +20,7 @@
     "name": "Highway Junction - Feed B",
     "coords": "40.7580, -73.9855",
     "maps_link": "https://www.google.com/maps/search/?api=1&query=40.7580,-73.9855",
-    "video_path": "C:\\Users\\VARSHITH\\Downloads\\Accident Detection\\Traffic videos\\videos1.mp4",
+    "video_path": "C:\\Users\\karth\\Downloads\\Accident\\Accident-Detection\\Traffic videos\\videos1.mp4",
     "type": "simulation"
   },
   "CAM_004": {
@@ -28,7 +28,7 @@
     "name": "Urban Intersection - Feed C",
     "coords": "34.0522, -118.2437",
     "maps_link": "https://www.google.com/maps/search/?api=1&query=34.0522,-118.2437",
-    "video_path": "C:\\Users\\VARSHITH\\Downloads\\Accident Detection\\Traffic videos\\videos2.mp4",
+    "video_path": "C:\\Users\\karth\\Downloads\\Accident\\Accident-Detection\\Traffic videos\\videos2.mp4",
     "type": "simulation"
   }
 }

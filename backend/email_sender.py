@@ -32,7 +32,7 @@ def send_accident_alert(
 
     sender    = os.environ.get("SMTP_USER", "")
     password  = os.environ.get("SMTP_PASS", "")
-    recipient = "mannem.varshith1@gmail.com"
+    recipient ="karthikkesamreddy@gmail.com"
 
     pair_id      = extra_info.get("pair",         "N/A")
     streak       = extra_info.get("streak",       "N/A")
